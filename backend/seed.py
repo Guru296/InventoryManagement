@@ -15,11 +15,11 @@ def seed_db():
     
     print("Seeding Customers...")
     customers_data = [
-        {"name": "Alexander Chen", "email": "alexander.chen@example.com", "phone": "555-0101"},
-        {"name": "Sarah Jenkins", "email": "sarah.jenkins@example.com", "phone": "555-0102"},
-        {"name": "Marcus Rodriguez", "email": "m.rodriguez@example.com", "phone": "555-0103"},
-        {"name": "Emily Watson", "email": "ewatson@example.com", "phone": "555-0104"},
-        {"name": "James O'Connor", "email": "j.oconnor@example.com", "phone": "555-0105"},
+        {"name": "Aarav Sharma", "email": "aarav.sharma@example.in", "phone": "+91 98765 43210"},
+        {"name": "Priya Patel", "email": "priya.patel@example.in", "phone": "+91 91234 56789"},
+        {"name": "Rohan Desai", "email": "r.desai@example.in", "phone": "+91 99887 76655"},
+        {"name": "Ananya Singh", "email": "ananya.s@example.in", "phone": "+91 98989 12345"},
+        {"name": "Vikram Malhotra", "email": "vikram.m@example.in", "phone": "+91 90000 11111"},
     ]
     db_customers = []
     for c in customers_data:
