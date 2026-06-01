@@ -14,11 +14,6 @@
 
 We completely rejected flashy dashboards and generic SaaS templates in favor of a strict **"architectural blueprint"** visual philosophy. Drawing inspiration from Bloomberg Terminals and Notion's discipline, the interface relies on intentional whitespace, powerful typography, and an "Obsidian Dark" workspace (`#09090B`) to make the data itself the primary visual element. Every component exists solely because it serves a purpose.
 
-### 📸 Screenshots
-*(Add your screenshots here by replacing these placeholder links!)*
-- [Dashboard View](#)
-- [Product Grid & Base64 Uploads](#)
-- [Order Management](#)
 
 ---
 
