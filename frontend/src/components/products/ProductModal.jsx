@@ -58,6 +58,17 @@ export default function ProductModal({ isOpen, onClose, fetchProducts, editingPr
     }
   };
 
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFormData((prev) => ({ ...prev, image_url: reader.result }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   return (
     <div className="modal-backdrop">
       <div className="modal-content">
@@ -82,8 +93,18 @@ export default function ProductModal({ isOpen, onClose, fetchProducts, editingPr
             <input type="number" name="quantity" min="0" required value={formData.quantity} onChange={handleChange} style={{ width: '100%' }} />
           </div>
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px' }}>Image URL</label>
-            <input type="text" name="image_url" value={formData.image_url} onChange={handleChange} placeholder="/images/example.png" style={{ width: '100%' }} />
+            <label style={{ display: 'block', marginBottom: '8px', fontSize: '14px' }}>Product Image</label>
+            <input 
+              type="file" 
+              accept="image/*" 
+              onChange={handleImageUpload} 
+              style={{ width: '100%', padding: '8px', border: '1px solid var(--border)', borderRadius: '4px', background: 'var(--bg-raised)' }} 
+            />
+            {formData.image_url && (
+              <div style={{ marginTop: '12px', width: '80px', height: '80px', borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--border)' }}>
+                <img src={formData.image_url} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              </div>
+            )}
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '16px' }}>
             <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
